@@ -37,7 +37,7 @@
     });
   }
   // ---- meet the four: each friend busy with their own thing
-  const team = about.querySelector('.team'), mates = [...team.querySelectorAll('canvas')].map(c => c.getContext('2d')), MS = .95, me = o => ({ ink: NAVY, eyes: 1, ...o });
+  const team = document.querySelector('.team'), mates = [...team.querySelectorAll('canvas')].map(c => c.getContext('2d')), MS = .95, me = o => ({ ink: NAVY, eyes: 1, ...o });
   const MATE = [
     // Tally keeps a calculator, a glass of chiya and a coin in the air
     (g, t) => {
@@ -82,7 +82,7 @@
       const f = clamp((u - hit) / .14); if (f > 0 && f < 1) { g.lineWidth = 3; g.globalAlpha = 1 - f; for (let i = 0; i < 6; i++) { const q = -Math.PI * (.08 + i * .168), r1 = 24 + f * 9, r2 = r1 + 8; path(g, [[126 + Math.cos(q) * r1, -46 + Math.sin(q) * r1], [126 + Math.cos(q) * r2, -46 + Math.sin(q) * r2]], C.yellow); } g.globalAlpha = 1; }
     }
   ];
-  const drawTeam = t => mates.forEach((g, i) => { g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 180, 160); g.lineCap = g.lineJoin = 'round'; g.lineWidth = 3; path(g, [[8, 156], [172, 156]], '#cfd4ec'); g.translate(0, 154); MATE[i](g, t + i * .8); });
+  const drawTeam = t => mates.forEach((g, i) => { g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 180, 160); g.lineCap = g.lineJoin = 'round'; g.lineWidth = 3; path(g, [[8, 156], [172, 156]], Sky.n > .5 ? 'rgba(255,255,255,.3)' : 'rgba(43,38,84,.25)'); g.translate(0, 154); MATE[i](g, t + i * .8); });
 
   function drawAbout(t) {
     if (!painted) { gy.setTransform(1, 0, 0, 1, 0, 0); gy.clearRect(0, 0, yc.width, yc.height); let all = true; for (const y of Y) { const cur = still ? y.len : clamp((t * 1000 - y.wait) * .26, 0, y.len); if (cur < y.len) all = false; Yarn.paint(gy, y, cur, dpr); } painted = all; }
