@@ -56,6 +56,12 @@ h2{font:600 clamp(2rem,4vw,3.1rem)/1.12 Fredoka,sans-serif;letter-spacing:-.01em
 .about canvas{position:absolute;left:0;top:0;pointer-events:none}
 #reel{width:190px;height:auto;margin-top:34px;transform:scaleX(-1)} /* flipped, so its colours run in the same order as the lines below */
 .about ul{list-style:none;padding:0;margin-top:206px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.meet{font-size:2rem;margin:92px 0 26px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mate{background:var(--page);border-radius:26px;padding:22px 20px 28px;transition:background-color 1.3s}
+.about .mate canvas{position:static;display:block;width:180px;max-width:100%;height:auto;margin:0 auto 12px}
+.mate h4{font:600 1.5rem/1.2 Fredoka,sans-serif;margin:0 0 8px}
+.mate p{margin:0;font-size:1.05rem;line-height:1.5;color:var(--quiet);text-wrap:pretty}
 .about li{font-size:1.3rem;line-height:1.35;max-width:12em;margin:0 auto;text-wrap:balance}
 .apps{background:var(--page);padding:64px 20px 90px}
 .app{position:relative;width:min(1160px,100%);margin:34px auto 0;min-height:470px;border-radius:36px;overflow:hidden;display:grid;grid-template-columns:minmax(300px,.8fr) 1.2fr;align-items:center}
@@ -131,6 +137,7 @@ textarea::placeholder{color:var(--hint)}
   .about::before,.about::after{height:38px}
   #reel{width:140px;margin-top:22px;transform:none}
   .about ul{display:flex;flex-direction:column;gap:30px;margin-top:58px;padding-left:146px;text-align:left}
+  .meet{font-size:1.7rem;margin:64px 0 20px}.team{grid-template-columns:1fr 1fr;gap:12px}.mate{padding:14px 12px 22px;border-radius:22px}.mate h4{font-size:1.3rem}.mate p{font-size:1rem;line-height:1.42}
   .about li{margin:0;max-width:none;font-size:1.2rem;min-height:64px;display:flex;align-items:center}
   .ideas{padding:56px 20px 320px}
   #post{height:330px}

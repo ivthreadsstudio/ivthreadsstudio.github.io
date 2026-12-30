@@ -36,6 +36,54 @@
       Y.push(Yarn.yarn(n, [Yarn.smooth(p)], th, i * 130));
     });
   }
+  // ---- meet the four: each friend busy with their own thing
+  const team = about.querySelector('.team'), mates = [...team.querySelectorAll('canvas')].map(c => c.getContext('2d')), MS = .95, me = o => ({ ink: NAVY, eyes: 1, ...o });
+  const MATE = [
+    // Tally keeps a calculator, a glass of chiya and a coin in the air
+    (g, t) => {
+      const T = 2.7, at = i => { const u = ((t / T + i / 3) % 1) * 2, half = u >= 1, v = clamp(((u % 1) - .12) / .88), d = half ? -1 : 1; return [d * mix(-25, 25, v), -56 - Math.sin(v * Math.PI) * 69, v]; };
+      const up = k => Math.max(0, Math.sin(t * Math.PI * 2 / T * 3 + k)) * 7; man(g, 90, 0, MS, me({ hat: C.yellow, look: -.1, hands: [[-25, -53 - up(0)], [25, -53 - up(3.1)]] }));
+      for (let i = 0; i < 3; i++) { const [x, y, v] = at(i); g.save(); g.translate(90 + x, y - 9); g.lineWidth = 2.6;
+        if (i === 0) { g.rotate(Math.sin(v * Math.PI * 2) * .35); box(g, -11, -14, 22, 28, 4, C.purple, NAVY); box(g, -7, -10, 14, 6, 1.5, '#dff7ea'); g.fillStyle = '#fff'; for (let k = 0; k < 6; k++) g.fillRect(-7 + k % 3 * 5.2, 0 + (k / 3 | 0) * 6, 3.6, 3.6); }
+        else if (i === 1) { g.beginPath(); g.moveTo(-9, -11); g.lineTo(9, -11); g.lineTo(6.5, 12); g.lineTo(-6.5, 12); g.closePath(); g.fillStyle = '#fff'; g.fill(); g.beginPath(); g.moveTo(-8.2, -5); g.lineTo(8.2, -5); g.lineTo(6.5, 11); g.lineTo(-6.5, 11); g.closePath(); g.fillStyle = '#c98545'; g.fill(); g.beginPath(); g.moveTo(-9, -11); g.lineTo(9, -11); g.lineTo(6.5, 12); g.lineTo(-6.5, 12); g.closePath(); g.strokeStyle = NAVY; g.stroke(); g.lineWidth = 2; g.strokeStyle = INK; for (const e of [-3, 3]) { g.beginPath(); g.moveTo(e, -15); g.quadraticCurveTo(e + 3 * Math.sin(t * 5), -19, e, -23); g.stroke(); } }
+        else { const f = Math.abs(Math.cos(t * 5)) * .85 + .15; g.scale(f, 1); g.beginPath(); g.arc(0, 0, 9.5, 0, 7); g.fillStyle = '#ffcf4d'; g.fill(); g.strokeStyle = NAVY; g.stroke(); g.fillStyle = '#c47f0a'; g.fillRect(-1.6, -4.5, 3.2, 9); }
+        g.restore(); }
+    },
+    // Rosie waters a bud until it turns into a rose
+    (g, t) => {
+      const u = (t % 7) / 7, S2 = v => { v = clamp(v); return v * v * (3 - 2 * v); }, tilt = S2(u / .1) * (1 - S2((u - .5) / .1)), open = S2((u - .22) / .34) * (1 - S2((u - .92) / .08)), hx = 44 + 32 * MS, hy = -58 * MS;
+      const top = -58 - open * 12, sw = Math.sin(t * 1.6) * 2; g.lineWidth = 3.4; g.strokeStyle = C.green; g.beginPath(); g.moveTo(134, -24); g.quadraticCurveTo(130 + sw, -40, 134 + sw, top); g.stroke(); g.fillStyle = C.green; for (const d of [-1, 1]) { g.beginPath(); g.ellipse(133 + d * 8, -38 - (d > 0 ? 5 : 0), 7.5, 3.8, -d * .5, 0, 7); g.fill(); }
+      const r = 6 + open * 9; g.save(); g.translate(134 + sw, top - r * .5); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + .3; g.fillStyle = i % 2 ? '#ff6f9d' : '#ff86ad'; g.beginPath(); g.arc(Math.cos(a) * r * .55, Math.sin(a) * r * .5, r * .62, 0, 7); g.fill(); } g.fillStyle = C.pink; g.beginPath(); g.arc(0, 0, r * .6, 0, 7); g.fill(); g.lineWidth = 1.8; g.strokeStyle = '#ffd0df'; g.beginPath(); for (let a = 0; a < 9; a += .4) { const q = r * .055 * a; g[a ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); } g.stroke(); g.restore();
+      g.lineWidth = 3; g.beginPath(); g.moveTo(119, -24); g.lineTo(149, -24); g.lineTo(144, 0); g.lineTo(124, 0); g.closePath(); g.fillStyle = C.yellow; g.fill(); g.strokeStyle = NAVY; g.stroke();
+      man(g, 44, 0, MS, me({ hat: C.pink, look: .12, hands: [[32, -58], [24, -52]] }));
+      g.save(); g.translate(hx, hy); g.rotate(tilt * .55); g.lineWidth = 3; g.strokeStyle = NAVY; path(g, [[14, 4], [30, -8]]); box(g, -4, -8, 21, 19, 4, C.purple, NAVY); g.beginPath(); g.arc(-4, 1, 7, 1.6, 4.7); g.stroke(); g.restore();
+      if (tilt > .8) { g.fillStyle = '#58b7ff'; for (let i = 0; i < 6; i++) { const v = (t * 1.7 + i / 6) % 1; g.beginPath(); g.arc(hx + 31 + v * 13 + (i % 3 - 1) * 2, hy + 11 + v * v * 21, 2.1, 0, 7); g.fill(); } }
+      const h = clamp((u - .56) / .3); if (h > 0 && h < 1) { g.globalAlpha = Math.sin(h * Math.PI); sign(g, 1, 154, top - 16 - h * 24, 8, C.pink); g.globalAlpha = 1; }
+    },
+    // Little Dino saves up: one coin at a time into the piggy bank
+    (g, t) => {
+      const T = 2.4, u = (t % T) / T, x = 50, hop = u > .62 ? Math.sin(clamp((u - .62) / .22) * Math.PI) * 7 : 0, reach = u < .34 ? Math.sin(clamp(u / .34) * Math.PI / 2) : 1 - clamp((u - .42) / .3), wag = Math.sin(t * 4) * 4, hand = [mix(18, 33, reach), mix(-46, -76, reach)];
+      g.save(); g.translate(x, 0); g.scale(MS, MS); g.lineWidth = 3; g.strokeStyle = NAVY; // tail and hood go behind the stickman
+      g.fillStyle = '#ffcf4d'; for (const [a, b] of [[-15, -37], [-24, -26 + wag * .4]]) { g.beginPath(); g.moveTo(a - 5, b + 5); g.lineTo(a - 5, b - 8); g.lineTo(a + 6, b); g.closePath(); g.fill(); }
+      g.beginPath(); g.moveTo(0, -48); g.quadraticCurveTo(-20, -34, -36, -14 + wag); g.quadraticCurveTo(-16, -18, 0, -34); g.closePath(); g.fillStyle = C.green; g.fill(); g.stroke();
+      g.fillStyle = '#ffcf4d'; for (const a of [-2.95, -2.4, -1.85]) { const c = Math.cos(a), q = Math.sin(a); g.beginPath(); g.moveTo(c * 16 - q * 7, -88 + q * 16 + c * 7); g.lineTo(c * 28, -88 + q * 28); g.lineTo(c * 16 + q * 7, -88 + q * 16 - c * 7); g.closePath(); g.fill(); g.stroke(); }
+      g.beginPath(); g.arc(0, -88, 18.5, 0, 7); g.fillStyle = C.green; g.fill(); g.stroke(); for (const e of [2, 13]) { g.beginPath(); g.arc(e, -106 + (e > 5 ? 3 : 0), 4.6, 0, 7); g.fillStyle = '#fff'; g.fill(); g.stroke(); g.fillStyle = '#1f1b40'; g.beginPath(); g.arc(e + 1.4, -106 + (e > 5 ? 3 : 0), 1.8, 0, 7); g.fill(); } g.restore();
+      man(g, x, 0, MS, me({ hands: [hand, [11, -42]] }));
+      g.save(); g.translate(124, -hop); g.lineWidth = 3; g.strokeStyle = NAVY; g.fillStyle = '#ff9dbd'; for (const e of [-14, 12]) box(g, e - 4, -11, 9, 11, 2, '#ff9dbd', NAVY); g.beginPath(); g.moveTo(26, -26); g.bezierCurveTo(36, -28, 34, -38, 29, -33); g.stroke(); g.beginPath(); g.ellipse(0, -25, 27, 19, 0, 0, 7); g.fillStyle = '#ff9dbd'; g.fill(); g.stroke(); g.beginPath(); g.moveTo(-18, -38); g.lineTo(-19, -51); g.lineTo(-7, -43); g.closePath(); g.fillStyle = '#ff7ba6'; g.fill(); g.stroke(); box(g, -33, -30, 10, 13, 4, '#ff7ba6', NAVY); g.fillStyle = '#1f1b40'; g.beginPath(); g.arc(-15, -29, 2.1, 0, 7); g.fill(); g.lineWidth = 3.6; path(g, [[1, -43.5], [13, -42]], '#1f1b40'); g.restore();
+      const sx = x + hand[0] * MS, sy = hand[1] * MS, v = clamp((u - .34) / .28), cx = v > 0 ? mix(x + 33 * MS, 131, v) : sx, cy = v > 0 ? -76 * MS - Math.sin(v * Math.PI) * 26 + v * v * 30 : sy; if (v < 1) { g.lineWidth = 2.4; g.beginPath(); g.arc(cx + 2, cy - 7, 8, 0, 7); g.fillStyle = '#ffcf4d'; g.fill(); g.strokeStyle = NAVY; g.stroke(); g.fillStyle = '#c47f0a'; g.fillRect(cx + .6, cy - 11, 2.8, 8); }
+    },
+    // Tinker hammers the app flat, and it pops back up as something new
+    (g, t) => {
+      const T = 2.8, n = Math.floor(t / T), u = (t % T) / T, hit = .3, wind = u < .2 ? clamp(u / .2) : u < hit ? 1 - clamp((u - .2) / (hit - .2)) * 1.0 : 0, down = u < hit ? 0 : u < .52 ? 1 : 0, pop = clamp((u - .52) / .3), y = down ? 0 : pop > 0 && pop < 1 ? Math.sin(pop * Math.PI) * 34 : 0, k = n + (u >= .52 ? 1 : 0), col = [C.pink, C.green, C.yellow, C.purple][k % 4], sy = down ? .22 : pop > 0 && pop < 1 ? 1 + Math.sin(pop * Math.PI) * .18 : 1;
+      g.lineWidth = 3; for (const e of [104, 148]) path(g, [[e, -36], [e, 0]], NAVY); box(g, 96, -42, 60, 8, 4, NAVY);
+      g.save(); g.translate(126, -43 - y); g.rotate(pop > 0 && pop < 1 ? pop * Math.PI * 2 * (n % 2 ? 1 : -1) * (y > 0 ? 1 : 0) : 0); g.scale(1 + (1 - Math.min(1, sy)) * .35, sy); if (y > 0) g.translate(0, 0); box(g, -16, -32, 32, 32, 8, col); if (!down) sign(g, k % 4, 0, -16, 9, '#fff'); g.restore();
+      const a = mix(.95, -.75, wind), hx = mix(28, 10, wind), hy = mix(-62, -92, wind); man(g, 50, 0, MS, me({ hat: C.purple, lean: mix(.12, -.08, wind), hands: [[hx, hy], [hx - 5, hy + 7]] }));
+      g.save(); g.translate(50 + hx * MS, hy * MS); g.rotate(a); g.lineWidth = 4; path(g, [[0, 8], [0, -30]], '#b9793f'); box(g, -11, -40, 23, 13, 3, NAVY); g.restore();
+      const f = clamp((u - hit) / .14); if (f > 0 && f < 1) { g.lineWidth = 3; g.globalAlpha = 1 - f; for (let i = 0; i < 6; i++) { const q = -Math.PI * (.08 + i * .168), r1 = 24 + f * 9, r2 = r1 + 8; path(g, [[126 + Math.cos(q) * r1, -46 + Math.sin(q) * r1], [126 + Math.cos(q) * r2, -46 + Math.sin(q) * r2]], C.yellow); } g.globalAlpha = 1; }
+    }
+  ];
+  const drawTeam = t => mates.forEach((g, i) => { g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 180, 160); g.lineCap = g.lineJoin = 'round'; g.lineWidth = 3; path(g, [[8, 156], [172, 156]], '#cfd4ec'); g.translate(0, 154); MATE[i](g, t + i * .8); });
+
   function drawAbout(t) {
     if (!painted) { gy.setTransform(1, 0, 0, 1, 0, 0); gy.clearRect(0, 0, yc.width, yc.height); let all = true; for (const y of Y) { const cur = still ? y.len : clamp((t * 1000 - y.wait) * .26, 0, y.len); if (cur < y.len) all = false; Yarn.paint(gy, y, cur, dpr); } painted = all; }
     gp.setTransform(dpr, 0, 0, dpr, 0, 0); gp.clearRect(0, 0, w, h);
@@ -148,7 +196,7 @@
   });
 
   Promise.all([Yarn.ready, document.fonts.ready, reel.decode().catch(() => 0), ...[...document.querySelectorAll('.dev img')].map(i => i.decode().catch(() => 0))]).then(() => {
-    layout(); sizePost(); loop(studio, drawStudio); loop(about, drawAbout); loop(post, drawPost); crew(document.querySelector('.life'), 'life'); crew(document.querySelector('.lingo'), 'lingo'); crew(document.querySelector('.firm'), 'firm'); crew(document.querySelector('.kids'), 'kids'); crew(document.querySelector('.lion'), 'lion');
+    layout(); sizePost(); loop(studio, drawStudio); loop(about, drawAbout); loop(team, drawTeam); loop(post, drawPost); crew(document.querySelector('.life'), 'life'); crew(document.querySelector('.lingo'), 'lingo'); crew(document.querySelector('.firm'), 'firm'); crew(document.querySelector('.kids'), 'kids'); crew(document.querySelector('.lion'), 'lion');
     let z; new ResizeObserver(() => { clearTimeout(z); z = setTimeout(() => { if (about.clientWidth !== w || about.clientHeight !== h) { layout(); if (still) drawAbout(3); } if (post.parentElement.clientWidth !== pw) { sizePost(); if (still) drawPost(3); } }, 100); }).observe(about);
   });
 })();

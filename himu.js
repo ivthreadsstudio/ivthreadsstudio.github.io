@@ -33,7 +33,7 @@
   const goTo = (s, block = 'start') => $(s).scrollIntoView({ block, behavior: still ? 'auto' : 'smooth' });
 
   // ---- what he says, once for each part of the page
-  const SAID = new Set(), PART = [['.lingo', 'Hey, I live in this one!'], ['.lion', 'The lion is still learning. Got an idea for him?'], ['#ideas', 'Tell us anything. I’ll carry it to the post box.'], ['#creations', 'These are the things we made.'], ['#about', 'Four friends, four threads. That’s the whole team!'], ['#studio', 'This is how an idea becomes an app.']], TEXT = Object.fromEntries(PART);
+  const SAID = new Set(), PART = [['.lingo', 'Hey, I live in this one!'], ['.lion', 'The lion is still learning. Got an idea for him?'], ['#ideas', 'Tell us anything. I’ll carry it to the post box.'], ['#creations', 'These are the things we made.'], ['.team', 'These are my humans. Be nice to them!'], ['#about', 'Four friends, four threads. That’s the whole team!'], ['#studio', 'This is how an idea becomes an app.']], TEXT = Object.fromEntries(PART);
   const where = () => { const y = innerHeight * .55; for (const [s] of PART) { const r = $(s).getBoundingClientRect(); if (r.top < y && r.bottom > y) return s; } return scrollY < innerHeight * .4 ? 'top' : ''; };
   let was = '', since = 0, topAt = 0;
   function look() {
@@ -47,7 +47,7 @@
   addEventListener('scroll', lift, { passive: true }); addEventListener('resize', lift);
 
   // ---- the tour
-  const STOP = [['#studio'], ['#about'], ['#creations'], ['.lingo', 'center'], ['.lion', 'center'], ['#ideas']];
+  const STOP = [['#studio'], ['#about'], ['.team', 'center'], ['#creations'], ['.lingo', 'center'], ['.lion', 'center'], ['#ideas']];
   function step(i) {
     if (i >= STOP.length) { tour = -1; close(); return; }
     tour = i; const [s, b] = STOP[i], last = i === STOP.length - 1; SAID.add(s); goTo(s, small() ? 'start' : b); say(TEXT[s], last ? [['Done', () => { stop(); }, 1]] : [['Next', () => step(i + 1), 1], ['Stop', stop]], Infinity);
